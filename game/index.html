@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Starlight Drift — survey the Kestrel Reach in the skiff KESTREL-9: six sites, five samples, one tank of fuel.">
+<title>Starlight Drift — Survey of the Kestrel Reach</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: #05070f;
+    overflow: hidden;
+  }
+  #stage {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+    cursor: crosshair;
+  }
+</style>
+</head>
+<body>
+<noscript><p style="color:#e8eefc;font-family:sans-serif;padding:2em">Starlight Drift needs JavaScript to fly.</p></noscript>
+<canvas id="stage" width="1280" height="800"></canvas>
+<script src="src/rng.js"></script>
+<script src="src/data.js"></script>
+<script src="src/state.js"></script>
+<script src="src/render.js"></script>
+<script src="src/input.js"></script>
+<script src="src/shots.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
