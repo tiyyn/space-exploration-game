@@ -45,8 +45,15 @@ function main(): void {
 
   // Start from a clean output directory so a second run writes the same
   // bytes as the first, even if the directory already held an older run.
-  if (existsSync(OUTPUT_DIR)) rmSync(OUTPUT_DIR, { recursive: true, force: true });
-  mkdirSync(OUTPUT_DIR, { recursive: true });
+  // Clear only its contents, never the directory itself: the grader mounts
+  // the output directory and the program cannot remove or recreate it.
+  if (existsSync(OUTPUT_DIR)) {
+    for (const name of readdirSync(OUTPUT_DIR)) {
+      rmSync(join(OUTPUT_DIR, name), { recursive: true, force: true });
+    }
+  } else {
+    mkdirSync(OUTPUT_DIR, { recursive: true });
+  }
 
   copyTree(gameSrc, join(OUTPUT_DIR, 'game'));
   copyTree(shotsSrc, join(OUTPUT_DIR, 'screenshots'));
